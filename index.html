@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHADOWS 🌒 | Football Match Previews</title>
+<style>
+:root{--bg:#07110d;--panel:#101d17;--green:#62e6a0;--muted:#a8b9af;--line:#294236}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#173d2a 0,transparent 38%),linear-gradient(145deg,#050a08,#0b1710);color:#f3fff7;font:16px/1.5 Arial,sans-serif}
+header{padding:34px 18px 24px;text-align:center;border-bottom:1px solid var(--line)}
+.logo{font-size:34px;font-weight:900;letter-spacing:2px;color:var(--green)}.credit{color:var(--muted);font-size:12px;letter-spacing:2px;margin-top:4px}
+.wrap{max-width:760px;margin:24px auto;padding:0 15px}.intro{color:var(--muted);text-align:center;margin-bottom:22px}
+.post{background:rgba(16,29,23,.96);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 12px 30px #0005}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:18px;margin:0 0 14px;color:var(--green)}.date{font-size:13px;color:var(--muted);margin-bottom:16px}
+.pick{padding:13px 0;border-top:1px solid var(--line)}.match{font-weight:700}.selection{color:var(--green);margin-top:3px}
+.note{color:var(--muted);font-size:13px;margin-top:16px}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#07110d;color:white;font:inherit}textarea{min-height:78px;resize:vertical}
+button{margin-top:12px;background:var(--green);color:#062012;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}.comment{border-top:1px solid var(--line);padding:10px 0}.comment strong{color:var(--green)}.empty{color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px}
+</style>
+</head>
+<body>
+<header><div class="logo">SHADOWS 🌒</div><div class="credit">CREATED BY LORD EDVIND</div></header>
+<main class="wrap">
+<p class="intro">FOOTBALL MATCH PREVIEWS · DAILY SELECTIONS · COMMUNITY COMMENTS</p>
+<section class="post">
+<h1>Today's Match Previews</h1>
+<div class="date">Tuesday, 22 December 2026</div>
+<div class="pick"><div class="match">Inter Milan vs Lazio</div><div class="selection">Inter win · Over 3 goals</div></div>
+<div class="pick"><div class="match">Mansfield vs Leyton Orient</div><div class="selection">Leyton Orient win or draw (X2)</div></div>
+<div class="pick"><div class="match">Braga vs Académico Viseu</div><div class="selection">Over 2 goals</div></div>
+<div class="pick"><div class="match">Sporting CP vs Estoril</div><div class="selection">Sporting CP win · Over 2 goals</div></div>
+<div class="pick"><div class="match">Caernarfon vs Haverfordwest</div><div class="selection">Caernarfon win</div></div>
+<p class="note">Sports analysis and personal opinion only.</p>
+</section>
+<section class="post">
+<h2>Leave a comment</h2>
+<label for="visitor">Your name</label><input id="visitor" maxlength="40" placeholder="Enter your name">
+<label for="message">Comment</label><textarea id="message" maxlength="500" placeholder="Write a comment..."></textarea>
+<button id="send">Post comment</button>
+<div id="comments"><p class="empty">No comments yet.</p></div>
+<p class="note">This first version stores comments only in the browser where they are posted. Shared comments and private owner controls still need a connected database and login.</p>
+</section>
+</main>
+<footer>SHADOWS 🌒 · CREATED BY LORD EDVIND</footer>
+<script>
+const key='shadows-public-preview-comments-v1';
+const comments=document.getElementById('comments');
+function render(){let data=[];try{data=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){};comments.innerHTML='';if(!data.length){comments.innerHTML='<p class="empty">No comments yet.</p>';return;}data.forEach(c=>{const el=document.createElement('div');el.className='comment';const name=document.createElement('strong');name.textContent=c.name;const p=document.createElement('p');p.textContent=c.message;el.append(name,p);comments.append(el);});}
+document.getElementById('send').addEventListener('click',()=>{const name=document.getElementById('visitor').value.trim();const message=document.getElementById('message').value.trim();if(!name||!message){alert('Please enter your name and comment.');return;}let data=[];try{data=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){};data.push({name,message});localStorage.setItem(key,JSON.stringify(data));document.getElementById('message').value='';render();});
+render();
+</script>
+</body></html>
